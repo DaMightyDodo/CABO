@@ -125,6 +125,23 @@ body.caboed #alarm{opacity:1;animation:alm 1.1s ease-in-out infinite alternate}@
 .c.cl.sel:hover{transform:translateY(-14px) scale(1.08)}
 #hspd{position:absolute;left:176px;top:10px;width:58px;height:58px;margin:0;padding:0;display:none;align-items:center;justify-content:center;font-family:var(--sk);font-size:16px;letter-spacing:0;z-index:2}#hspd.on{display:flex}#hspd.fast{background:#f2b632;color:#16110a;border-bottom-color:#8a6208}#hspd.slow{background:#3b5bb5}#hspd:disabled{opacity:.8;cursor:default}@media(max-width:600px){#hspd{left:134px;width:50px;height:50px;font-size:14px}}
 .hp{display:inline-flex;gap:2px;margin-left:8px;vertical-align:middle}.hp svg,td svg{width:15px;height:14px}.pn.dead{filter:grayscale(1);opacity:.55}.fx.lifeup{display:grid;place-items:center}.fx.lifeup span{display:flex;align-items:center;gap:6px;font-size:42px;color:#ff6b6b;text-shadow:0 0 14px #e0413f,3px 3px 0 #000a;animation:lup 2s ease-out forwards}@keyframes lup{0%{transform:translateY(20px) scale(.3);opacity:0}15%{transform:scale(1.2);opacity:1}80%{opacity:1}100%{transform:translateY(-50px);opacity:0}}
+.hand .c.hln{animation:sway 2.2s ease-in-out infinite alternate,hln 1.8s ease-out var(--he,0s) 1 both;z-index:7}
+@keyframes hln{0%{scale:1.28;box-shadow:0 0 0 5px #7fe8ff,0 0 34px 12px #7fe8ffcc}20%{scale:1;box-shadow:0 0 0 4px #7fe8ff,0 0 26px 8px #7fe8ffaa}70%{box-shadow:0 0 0 3px #7fe8ff,0 0 20px 5px #7fe8ff77}100%{scale:1;box-shadow:0 0 0 0 #7fe8ff00,0 0 0 0 #7fe8ff00}}
+.hand .c.hln:after{content:"NEW";position:absolute;top:-15px;left:50%;translate:-50% 0;background:#7fe8ff;color:#00222b;font:700 11px/1 var(--sk,Silkscreen),monospace;padding:3px 6px;border-radius:4px;box-shadow:0 2px 0 #0008;pointer-events:none;animation:hlb 1.8s var(--he,0s) both}
+@keyframes hlb{0%{opacity:0;translate:-50% 8px}12%{opacity:1;translate:-50% 0}78%{opacity:1}100%{opacity:0}}
+.hand .c.em.hlx{animation:hlx 1.8s ease-out var(--he,0s) 1 both}
+@keyframes hlx{0%{box-shadow:0 0 0 4px #ff6b6b,0 0 26px 8px #ff6b6bcc;background:#ff6b6b33}70%{box-shadow:0 0 0 3px #ff6b6b88,0 0 14px 4px #ff6b6b55;background:#ff6b6b18}100%{box-shadow:0 0 0 0 #0000;background:#0000}}
+#rk{position:fixed;inset:0;z-index:42;overflow-y:auto;background:rgba(0,0,0,.94);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+#rk.on{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s}
+#rk .rkin{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+#rk h2{text-align:center;font-size:40px;letter-spacing:6px;color:var(--gd);margin:14px 0}
+#rk .rkt{display:flex;gap:10px;justify-content:center;margin:8px 0 14px;flex-wrap:wrap}
+#rk .rkt button.on{background:#f2b632;color:#16110a;border-bottom-color:#8a6208}
+#rk table{width:100%;border-collapse:collapse;font-size:20px}
+#rk th,#rk td{padding:8px 10px;border-bottom:1px solid #31466c;text-align:left}
+#rk th{color:var(--dim);font-weight:400;font-size:15px}
+#rk tr.r1 td{color:#ffd54a}#rk tr.r2 td{color:#d7e0ee}#rk tr.r3 td{color:#e0a36a}
+#rk .hint{color:var(--dim);font-size:15px;margin:10px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .nm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .pt{display:inline-flex;align-items:baseline;gap:4px;background:#0a1428;border:2px solid var(--gd);color:var(--gd);border-radius:4px;padding:0 6px;font-size:15px;line-height:1.3;white-space:nowrap}
@@ -256,9 +273,10 @@ html.pre header h1,html.pre #sub,html.pre #crtc,html.pre #app{opacity:0}
   margin:0 -17px;
 }
 
-</style></head><body><div style="position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99999;font-family:'SVN',ui-monospace,monospace;font-size:18px;color:#fff;opacity:.7;pointer-events:none;user-select:none">Created by Nguyễn Chí Thành and Lê Quốc Bình</div>
+</style></head><body><div style="position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99999;font-family:'SVN',ui-monospace,monospace;font-size:18px;color:#fff;opacity:.7;pointer-events:none;user-select:none">Created by Son(Nguyễn Chí Thành &amp; Lê Quốc Bình)</div>
 <header><h1><b>C</b><b>A</b><b>B</b><b>O</b></h1><span id="sub">BLUFF PEEK SWAP SURVIVE</span><i id="rnd"></i><div class="crtc" id="crtc"><button class="g" data-a="rules" id="rbtn">RULES</button><button class="g" data-a="settings" id="sbtn">SETTINGS</button></div><button class="g" id="hback" data-a="hback" aria-label="Back to main menu" style="visibility:hidden"></button><button class="g" id="hspd" data-a="spd" aria-label="Bot speed" title="Bot speed (click to change)"></button></header>
 <div id="rl" aria-hidden="true"><div class="rin"><div class="rbar"><button class="g" data-a="rback">Back</button><button class="g" data-a="rlang" id="rlang">Tiếng Việt</button></div><h2 id="rt">CABO GAME RULE</h2><div id="rb"></div></div></div>
+<div id="rk" aria-hidden="true"><div class="rkin"><div class="rbar"><button class="g" data-a="rkback">Back</button></div><h2>RANKING</h2><div class="rkt"><button class="g on" data-a="rkm" data-m="score">SCORE MODE</button><button class="g" data-a="rkm" data-m="life">LIFE MODE</button></div><div id="rkb"></div></div></div>
 <div id="lv" aria-hidden="true"><div class="lvb" role="dialog" aria-modal="true" aria-labelledby="lvt"><h3 id="lvt">Leave the match?</h3><p id="lvp"></p><div class="lvbtn"><button data-a="lvyes">Yes</button><button class="g" data-a="lvno">No</button></div></div></div>
 <div id="st" aria-hidden="true"><div class="stb" role="dialog" aria-modal="true" aria-labelledby="stt"><h3 id="stt">SETTINGS</h3>
 <div class="str"><span>BGM</span><input type="range" id="bgmv" min="0" max="100" step="1" value="100" aria-label="BGM volume"><b id="bgmp">100%</b></div>
@@ -352,18 +370,19 @@ const key=c=>c.r=='K'?'K'+c.s:c.r,lab=c=>c.r+' of '+SN[c.s],lg=t=>G.log.push(t);
 const idxs=p=>G.P[p].s.map((c,i)=>c?i:-1).filter(i=>i>=0);
 const low=p=>idxs(p).reduce((b,i)=>b<0||G.P[p].s[i].v<G.P[p].s[b].v?i:b,-1);
 const tot=p=>G.P[p].s.reduce((a,c)=>a+(c?c.v:0),0);
-function swap(a,i,b,j){const x=G.P[a].s[i],y=G.P[b].s[j];G.P[a].s[i]=y;G.P[b].s[j]=x;x.k=y.k=false}
-function shuf(p){sh(G.P[p].s);G.P[p].s.forEach(c=>c&&(c.k=false))}
-function put(p,i,c){const o=G.P[p].s[i];G.P[p].s[i]=c;c.k=true;G.P[p].d.push(o);lg(G.P[p].n+' keeps the new card, discards '+lab(o))}
+function swap(a,i,b,j){const x=G.P[a].s[i],y=G.P[b].s[j];G.P[a].s[i]=y;G.P[b].s[j]=x;x.k=y.k=false;hlAdd([[a,i,'n'],[b,j,'n']])}
+function shuf(p){sh(G.P[p].s);G.P[p].s.forEach(c=>c&&(c.k=false));hlAdd(G.P[p].s.map((c,i)=>c?[p,i,'n']:null).filter(Boolean))}
+function put(p,i,c){const o=G.P[p].s[i];G.P[p].s[i]=c;c.k=true;G.P[p].d.push(o);hlAdd([[p,i,'n']]);lg(G.P[p].n+' keeps the new card, discards '+lab(o))}
 function startHost(){if(G)return;TS=snap(($('#tn')||{}).value);LV=snapLV(($('#lvn')||{}).value);RP=snapRP(($('#rn')||{}).value);RN=snapRN(($('#gn')||{}).value);NS=+$('#ns').value;const n=Math.max(L.p.length,NS);G={P:[],tot:[],round:1,ts:TS,lv:LV,rp:RP,rn:RN,gm:GM};
 L.p.forEach(p=>G.P.push({n:p.n,bot:0,pid:p.pid}));{const used=new Set(G.P.map(p=>p.n.trim().toLowerCase()));let bi=0;while(G.P.length<n){let nm;do{nm=BN[bi++]}while(nm&&used.has(nm.toLowerCase()));if(!nm)nm='Bot '+bi;used.add(nm.toLowerCase());G.P.push({n:nm,bot:1})}}G.tot=G.P.map(()=>0);G.P.forEach(q=>{q.lv=LV;q.dead=false});deal();bc()}
 function deal(){clearTm();const d=G.deck=mk();G.P.forEach(p=>{p.d=[];if(p.dead){p.s=[];return}p.s=[0,1,2,3].map(()=>{const c=d.pop();c.k=false;return c});if(p.bot)sh([0,1,2,3]).slice(0,2).forEach(i=>p.s[i].k=true)});
-Object.assign(G,{cur:0,cabo:-1,left:0,drawn:null,over:false,busy:false,sel:{},rev:{},pk:{},log:[],ph:'peek0',msg:'',x:null,why:'',lost:null});let c0=(G.round-1)%G.P.length;while(G.P[c0].dead)c0=(c0+1)%G.P.length;G.cur=c0;G.P.forEach((q,i)=>{if(q.dead)G.pk[i]=2})}
+Object.assign(G,{cur:0,cabo:-1,left:0,drawn:null,over:false,busy:false,sel:{},rev:{},pk:{},log:[],ph:'peek0',msg:'',x:null,why:'',lost:null,hl:null,hlp:null});let c0=(G.round-1)%G.P.length;while(G.P[c0].dead)c0=(c0+1)%G.P.length;G.cur=c0;G.P.forEach((q,i)=>{if(q.dead)G.pk[i]=2})}
 const vis=(c,i)=>c?(G.over||(G.rev[i]||[]).includes(c.id)?[c.r,c.s]:0):null;
 function view(i){const cur=G.cur;let m=G.msg;if(G.ph=='peek0')m=!G.pk[i]?'Setup: tap 2 of your 4 cards to peek. Positions never change.':G.pk[i]==1?'Memorize them, then hide.':'Waiting for the other players...';else if(G.ph!='over'&&i!=cur)m=G.P[cur].n+' is playing...';
-return{me:i,sp:G.sp||1,hb:G.P.some(p=>p.bot),tm:(G.ttot||G.ts||0)*1000,tr:G.tEnd&&!G.over?Math.max(0,G.tEnd-Date.now()):null,c:cur,h:G.ph,k:G.kind,st:G.step,cb:G.cabo,o:G.over,dn:G.deck.length,m,lg:G.log.slice(-3),d:G.drawn?(i==cur?[G.drawn.r,G.drawn.s]:0):null,sel:G.sel[i]||[],pk:G.pk[i]||0,rd:G.round,fin:G.final?1:0,lm:G.lv,gm:G.gm,rn:G.rn||0,tt:G.tot,pv:prevI(i),
+return{me:i,hl:G.hl||null,sp:G.sp||1,hb:G.P.some(p=>p.bot),tm:(G.ttot||G.ts||0)*1000,tr:G.tEnd&&!G.over?Math.max(0,G.tEnd-Date.now()):null,c:cur,h:G.ph,k:G.kind,st:G.step,cb:G.cabo,o:G.over,dn:G.deck.length,m,lg:G.log.slice(-3),d:G.drawn?(i==cur?[G.drawn.r,G.drawn.s]:0):null,sel:G.sel[i]||[],pk:G.pk[i]||0,rd:G.round,fin:G.final?1:0,lm:G.lv,gm:G.gm,rn:G.rn||0,tt:G.tot,pv:prevI(i),
 p:G.P.map((q,j)=>({n:q.n,s:q.s.map(c=>vis(c,i)),t:q.d.length?[q.d[q.d.length-1].r,q.d[q.d.length-1].s]:null,off:q.off?1:0,lv:q.lv,dead:q.dead?1:0,lx:G.over&&G.lost?G.lost[j]:undefined,x:G.over&&G.gm!='life'?G.x[j]:undefined,b:G.over?G.b[j]:undefined}))}}
-function bc(){G.P.forEach((p,i)=>!p.bot&&!p.off&&R.emit('sync',{to:p.pid,v:view(i)}))}
+const hlAdd=a=>{(G.hlp=G.hlp||[]).push(...a)};
+function bc(){if(G.hlp&&G.hlp.length){G.hn=(G.hn||0)+1;G.hl={id:G.hn,s:G.hlp};G.hlp=null}G.P.forEach((p,i)=>!p.bot&&!p.off&&R.emit('sync',{to:p.pid,v:view(i)}))}
 const prevI=i=>{let j=i;for(let k=0;k<G.P.length;k++){j=(j+G.P.length-1)%G.P.length;if(!G.P[j].dead&&j!=i)return j}return i};const prevP=()=>G.P[prevI(G.cur)];
 function clearTm(){clearTimeout(G.tm);G.tm=0;G.tEnd=0}
 function startTm(){clearTm();if(!G.ts)return;const id=G.tid,ms=G.ts*1000;G.ttot=G.ts;G.tEnd=Date.now()+ms;G.tm=setTimeout(()=>timeUp(id),ms)}
@@ -384,7 +403,7 @@ if(G.busy){G.ph='bot';G.msg='';bc();setTimeout(bot,900/(G.sp||1))}else{G.ph='sta
 function endTurn(called){clearTm();if(G.cabo>=0&&!called&&--G.left<=0)return finish('cabo');if(!G.deck.length)return finish('empty');
 do{G.cur=(G.cur+1)%G.P.length}while(G.P[G.cur].dead||G.cur==G.cabo);startTurn()}
 function callCabo(p){G.cabo=p;fx('cabo',p,p,[],null);G.left=G.P.filter(x=>!x.dead).length-1;lg(G.P[p].n+' calls CABO! Everyone else gets one last turn.')}
-function finishScore(w){clearTm();G.over=true;G.ph='over';G.busy=false;const x=G.x=G.P.map((_,i)=>tot(i)),m=Math.min(...x);G.b=x.slice();let r='';if(w=='cabo'){const c=G.P[G.cabo].n;if(x[G.cabo]==m){x[G.cabo]-=G.rp;r=c+' called CABO correctly: reward of -'+G.rp+' points. '}else{x[G.cabo]+=G.rp;r=c+' called CABO wrongly: penalty of +'+G.rp+' points. '}}else r='The draw pile ran out. ';x.forEach((v,i)=>G.tot[i]=(G.tot[i]||0)+v);
+function finishScore(w){clearTm();G.over=true;G.ph='over';G.busy=false;const x=G.x=G.P.map((_,i)=>tot(i)),m=Math.min(...x);G.b=x.slice();let r='';if(w=='cabo'){const c=G.P[G.cabo].n;if(x[G.cabo]==m){x[G.cabo]-=G.rp;r=c+' called CABO correctly: reward of -'+G.rp+' points. '}else{x[G.cabo]+=G.rp;r=c+' called CABO wrongly: penalty of +'+G.rp+' points. '}}else r='The draw pile ran out. ';x.forEach((v,i)=>G.tot[i]=(G.tot[i]||0)+v);rkRecord('score',G.P.map((q,i)=>q.bot?null:{n:q.n,w:x[i]==Math.min(...x)?1:0,r:1,s:x[i]}).filter(Boolean));
 r+='Lowest this round: '+G.P.filter((_,i)=>x[i]==Math.min(...x)).map(p=>p.n).join(', ')+'.';
 
 if(G.rn&&G.round>=G.rn){G.final=true;const mn=Math.min(...G.P.map((_,i)=>G.tot[i]||0)),w=G.P.filter((_,i)=>(G.tot[i]||0)==mn).map(p=>p.n);r+=' FINAL: '+(w.length>1?'tie between '+w.join(', '):w[0]+' wins the match')+'.'}
@@ -397,7 +416,7 @@ G.lost=lost;al.forEach(i=>{const q=G.P[i];q.lv=Math.max(0,q.lv-lost[i]);if(q.lv=
 const out=al.filter(i=>G.P[i].dead).map(i=>G.P[i].n),sv=G.P.filter(q=>!q.dead);
 if(out.length)r+=out.join(', ')+(out.length>1?' are':' is')+' eliminated. ';
 if(sv.length<=1){G.final=true;r+=(sv[0]?sv[0].n:'Nobody')+' is the last one alive and wins the game!'}
-G.msg=r.trim();fx('life',0,0,[],null,lost);bc()}
+rkRecord('life',al.filter(i=>!G.P[i].bot).map(i=>{const win=G.final&&sv[0]===G.P[i];return{n:G.P[i].n,w:x[i]==m?1:0,r:1,g:win?1:0,f:win?G.round:0}}));G.msg=r.trim();fx('life',0,0,[],null,lost);bc()}
 function onAct(m){if(!host||!G)return;const i=G.P.findIndex(p=>p.pid==m.peer);if(i<0)return;const d=m.data||{};act(i,d.a,+d.p,+d.s)}
 function caboStep(){G.msg=G.cabo<0?'Step 4: call CABO, or end your turn.':G.P[G.cabo].n+' already called CABO, so this is your final turn. End your turn.';
 if(G.ts&&G.cabo<0){const rem=G.tEnd?G.tEnd-Date.now():0,ms=Math.max(rem,Math.min(G.ts,10)*1000),id=G.tid;clearTimeout(G.tm);G.tEnd=Date.now()+ms;G.ttot=ms/1000;G.tm=setTimeout(()=>timeUp(id),ms)}}
@@ -420,8 +439,8 @@ else if(a=='ack'&&ph=='ack'){G.rev={};setDisc()}
 else if(a=='drop'&&ph=='disc'){bcSfx('DiscardCard');me.d.push(d);lg(me.n+' discards '+lab(d));G.drawn=null;G.ph='cabo';caboStep()}
 else if(a=='conf'&&ph=='disc'&&sel().length){const k=sel();
 if(k.length==1)put(m,k[0],d);
-else if(k.every(i=>me.s[i].v==me.s[k[0]].v)){fx('match',m,m,k.slice(),null,k.map(i=>[me.s[i].r,me.s[i].s]));k.forEach(i=>me.d.push(me.s[i]));me.s[k[0]]=d;k.slice(1).forEach(i=>me.s[i]=null);lg(me.n+' discards '+k.length+' matching cards and keeps '+lab(d))}
-else{fx('miss',m,m,k.slice(),null,k.length);me.s.push(d);lg('Not matching! '+me.n+' keeps every card plus the drawn one.')}
+else if(k.every(i=>me.s[i].v==me.s[k[0]].v)){fx('match',m,m,k.slice(),null,k.map(i=>[me.s[i].r,me.s[i].s]));k.forEach(i=>me.d.push(me.s[i]));me.s[k[0]]=d;k.slice(1).forEach(i=>me.s[i]=null);hlAdd([[m,k[0],'n'],...k.slice(1).map(i=>[m,i,'x'])]);lg(me.n+' discards '+k.length+' matching cards and keeps '+lab(d))}
+else{fx('miss',m,m,k.slice(),null,k.length);me.s.push(d);hlAdd([[m,me.s.length-1,'n']]);lg('Not matching! '+me.n+' keeps every card plus the drawn one.')}
 G.drawn=null;G.sel={};G.ph='cabo';caboStep()}
 else if(a=='cabo'&&ph=='cabo'&&G.cabo<0){callCabo(m);return endTurn(true)}
 else if(a=='end'&&ph=='cabo')return endTurn(false);
@@ -433,10 +452,10 @@ if(k=='KC'){const li=low(p);fx('KC',m,p,[G.t[1],li],G.drawn);swap(m,G.t[1],p,li)
 if(k=='KF'){fx('KF',m,p,[],G.drawn);t=P[p].n+"'s cards total "+tot(p)+'.';lg(P[m].n+' checks '+P[p].n+"'s total")}
 if(k=='KM'){shuf(p);fx('KM',m,p,[],G.drawn);t=P[p].n+"'s cards were shuffled.";lg(P[m].n+' shuffles '+P[p].n+"'s cards")}
 G.msg=t;G.ph='ack'}
-function bot(){const n=G.P.length,me=G.cur,p=G.P[me],prev=G.P[prevI(me)],top=prev.d[prev.d.length-1];
+function bot(){if(!G||G.over)return;const n=G.P.length,me=G.cur,p=G.P[me],prev=G.P[prevI(me)],top=prev.d[prev.d.length-1];
 const worst=()=>{let b=-1;p.s.forEach((c,i)=>{if(c&&c.k&&(b<0||c.v>p.s[b].v))b=i});return b};
-const unk=()=>p.s.map((c,i)=>c&&!c.k?i:-1).filter(i=>i>=0);let c,fd=false,w=worst();
-if(top&&top.v<=3&&((w>=0&&p.s[w].v>top.v)||unk().length)){c=prev.d.pop();lg(p.n+' takes '+lab(c)+' from '+prev.n+"'s discard")}else{c=G.deck.pop();fd=true;lg(p.n+' draws from the pile')}
+const unk=()=>p.s.map((c,i)=>c&&!c.k?i:-1).filter(i=>i>=0);const kn=()=>p.s.map((x,i)=>x&&x.k?i:-1).filter(i=>i>=0);let c,fd=false,w=worst();
+if(top&&((top.v<=3&&((w>=0&&p.s[w].v>top.v)||unk().length))||(top.v>=5&&unk().length&&kn().some(i=>p.s[i].v==top.v)))){c=prev.d.pop();lg(p.n+' takes '+lab(c)+' from '+prev.n+"'s discard")}else{c=G.deck.pop();fd=true;lg(p.n+' draws from the pile')}
 if(fd&&eff(c)){const k=key(c),os=G.P.map((_,i)=>i).filter(i=>i!=me&&!G.P[i].dead),o=os[Math.random()*os.length|0],ri=idxs(o)[Math.random()*idxs(o).length|0];
 if(k=='7'&&unk().length){const ui=unk()[0];p.s[ui].k=true;fx('7',me,me,[ui],c);lg(p.n+' peeks at own card')}
 else if(k=='8'){fx('8',me,o,[ri],c);lg(p.n+' spies on '+G.P[o].n)}
@@ -445,10 +464,18 @@ else if(k=='KC'&&w>=0&&p.s[w].v>=8){const li=low(o);fx('KC',me,o,[w,li],c);swap(
 else if(k=='KF'){fx('KF',me,o,[],c);lg(p.n+' checks '+G.P[o].n+"'s total")}
 else if(k=='KM'&&Math.random()<.5){shuf(o);fx('KM',me,o,[],c);lg(p.n+' shuffles '+G.P[o].n+"'s cards")}
 w=worst()}
-const u=unk();if(w>=0&&c.v<p.s[w].v)put(me,w,c);else if(c.v<=4&&u.length)put(me,u[Math.random()*u.length|0],c);else{p.d.push(c);lg(p.n+' discards '+lab(c))}
+const u=unk(),ks=kn(),grp={};ks.forEach(i=>{(grp[p.s[i].v]=grp[p.s[i].v]||[]).push(i)});
+let bm=null;Object.keys(grp).forEach(v=>{const g=grp[v];if(g.length>1){const gain=g.length*(+v)-c.v;if(gain>0&&(!bm||gain>bm.gain))bm={g,gain}}});
+const g1=w>=0&&c.v<p.s[w].v?p.s[w].v-c.v:0,g2=c.v<=4&&u.length?6.5-c.v:0,pi=ks.find(i=>p.s[i].v==c.v),pt=pi!==undefined&&c.v>=5?(u.length?u[Math.random()*u.length|0]:(w>=0&&w!=pi&&p.s[w].v>=c.v?w:-1)):-1;
+if(bm&&bm.gain>=Math.max(g1,g2)){const g=bm.g.slice();fx('match',me,me,g,null,g.map(i=>[p.s[i].r,p.s[i].s]));g.forEach(i=>p.d.push(p.s[i]));p.s[g[0]]=c;c.k=true;g.slice(1).forEach(i=>p.s[i]=null);hlAdd([[me,g[0],'n'],...g.slice(1).map(i=>[me,i,'x'])]);lg(p.n+' discards '+g.length+' matching cards and keeps '+lab(c))}
+else if(pt>=0&&c.v>=7)put(me,pt,c);
+else if(g1>0)put(me,w,c);
+else if(g2>0)put(me,u[Math.random()*u.length|0],c);
+else if(pt>=0)put(me,pt,c);
+else{p.d.push(c);lg(p.n+' discards '+lab(c))}
 const est=p.s.reduce((a,x)=>a+(x?(x.k?x.v:6.5):0),0);
 if(G.cabo<0&&est<=12&&Math.random()<.5){callCabo(me);return endTurn(true)}
-bc();setTimeout(()=>endTurn(false),700/(G.sp||1))}
+bc();setTimeout(()=>{if(G&&!G.over)endTurn(false)},700/(G.sp||1))}
 /* ---------- special card effects ---------- */
 const FXC={7:'#5b8dde',8:'#b07cf0',9:'#f2b632',KF:'#ff5a4f',KC:'#e2a52a',KM:'#a9bccf',cabo:'#e0413f',match:'#4ade80',miss:'#e0413f'};
 const FXT={7:['7 · PEEK','looks at one of their own cards'],8:['8 · SPY','spies on a card'],9:['9 · SWAP','swaps a card'],KF:['K · FLAME','reads a hand total'],KC:['K · COIN','takes the lowest card'],KM:['K · MIST','shuffles a hand']};
@@ -528,24 +555,47 @@ document.documentElement.style.setProperty('--bk','url("data:image/svg+xml,'+enc
 function confetti(){for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';d.style.cssText=`left:${Math.random()*100}vw;background:${['#f2b632','#e0413f','#9a63d9','#8da0b4','#3fb39a'][i%5]};--dx:${(Math.random()-.5)*200|0}px;animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.5}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 function confettiBig(){confetti();setTimeout(confetti,350);setTimeout(confetti,750);setTimeout(confetti,1200)}
 let LT={},LD='',LM='',LO=false,TE=0;
+/* ---------- ranking ---------- */
+const RANK_URL='https://cabo-rank-default-rtdb.asia-southeast1.firebasedatabase.app';
+const RK_LS='cabo-rank-v1';
+let RKM='score';
+const rkKey=n=>String(n||'Player').trim().toLowerCase().replace(/[.$#\[\]\/]/g,'_').slice(0,12)||'player';
+const rkLoad=()=>{try{return JSON.parse(localStorage.getItem(RK_LS))||{}}catch(e){return{}}};
+function rkApply(o,d){o=o&&typeof o=='object'?o:{w:0,r:0,s:0,g:0,f:0};o.n=d.n;o.w=(+o.w||0)+(d.w||0);o.r=(+o.r||0)+(d.r||0);o.s=(+o.s||0)+(d.s||0);o.g=(+o.g||0)+(d.g||0);if(d.f&&(!o.f||d.f<o.f))o.f=d.f;o.f=o.f||0;return o}
+async function rkPush(m,d){try{const u=RANK_URL.replace(/\/$/,'')+'/rank/'+m+'/'+rkKey(d.n)+'.json';const c=await(await fetch(u)).json();await fetch(u,{method:'PUT',body:JSON.stringify(rkApply(c,d))})}catch(e){}}
+function rkRecord(m,list){if(!list.length)return;try{const L=rkLoad();L[m]=L[m]||{};list.forEach(d=>{const k=rkKey(d.n);L[m][k]=rkApply(L[m][k],d)});localStorage.setItem(RK_LS,JSON.stringify(L))}catch(e){}if(RANK_URL)list.forEach(d=>rkPush(m,d))}
+async function rkRows(m){let src='THIS DEVICE',data=null;
+if(RANK_URL){try{const r=await fetch(RANK_URL.replace(/\/$/,'')+'/rank/'+m+'.json');if(r.ok){data=await r.json()||{};src='ONLINE'}}catch(e){}}
+if(!data){data=rkLoad()[m]||{};if(RANK_URL)src='THIS DEVICE (online ranking unavailable)'}
+const rows=Object.values(data).filter(x=>x&&x.n&&x.r>0);
+rows.sort(m=='score'?(a,b)=>b.w-a.w||(a.s/a.r)-(b.s/b.r)||b.r-a.r:(a,b)=>b.w-a.w||((a.f||999)-(b.f||999))||(b.g||0)-(a.g||0));
+return{src,rows:rows.slice(0,10)}}
+async function rankRender(){const m=RKM,body=$('#rkb');if(!body)return;document.querySelectorAll('#rk [data-a=rkm]').forEach(b=>b.classList.toggle('on',b.dataset.m==m));body.innerHTML='<p class="hint">Loading...</p>';
+const{src,rows}=await rkRows(m);if(m!=RKM)return;
+const head=m=='score'?'<th>#</th><th>Player</th><th>Rounds won</th><th>Rounds played</th><th>Avg score</th>':'<th>#</th><th>Player</th><th>Rounds won</th><th>Games won</th><th>Fastest win</th>';
+const row=(x,i)=>'<tr class="r'+(i+1)+'"><td>'+(i+1)+'</td><td>'+esc(x.n)+'</td><td>'+x.w+'</td>'+(m=='score'?'<td>'+x.r+'</td><td>'+(x.s/x.r).toFixed(1)+'</td>':'<td>'+(x.g||0)+'</td><td>'+(x.f?x.f+(x.f==1?' round':' rounds'):'—')+'</td>')+'</tr>';
+body.innerHTML='<table><tr>'+head+'</tr>'+(rows.length?rows.map(row).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--dim)">No games recorded yet</td></tr>')+'</table><p class="hint">'+(m=='score'?'Round win = lowest round score (ties share the win). A lower average score is better.':'Round win = lowest card total in a round (ties share the win). Fastest win = fewest rounds needed to win a whole game.')+' Results are saved under your player name.</p><p class="hint">Source: '+src+'</p>'}
+function rankOpen(on){const r=$('#rk');if(on){rankRender();r.scrollTop=0;r.setAttribute('aria-hidden','false');void r.offsetWidth;r.classList.add('on')}else{r.classList.remove('on');r.setAttribute('aria-hidden','true')}}
 /* ---------- client rendering ---------- */
-function cardEl(x,o={}){const c=o.cl?` data-a="${o.a||'slot'}" data-p="${o.p}" data-s="${o.s}"`:'',cls='c'+(o.sm?' sm':'')+(o.dc?' dc':'')+(o.cl?' cl':'')+(o.sel?' sel':'')+(o.pile?' pile':'')+(o.pop?' pop':'');
-if(x==null)return`<div class="${cls} em"></div>`;return x===0?`<div class="${cls} bk"${c}></div>`:`<div class="${cls}"${c}><img alt="${x[0]} of ${SN[x[1]]}" src="${img(x[0],x[1])}"></div>`}
+function cardEl(x,o={}){const c=o.cl?` data-a="${o.a||'slot'}" data-p="${o.p}" data-s="${o.s}"`:'',cls='c'+(o.sm?' sm':'')+(o.dc?' dc':'')+(o.cl?' cl':'')+(o.sel?' sel':'')+(o.pile?' pile':'')+(o.pop?' pop':'')+(o.hl?' hl'+o.hl:''),st=o.hl?' style="--he:-'+(o.he||0)+'s'+(RM?';box-shadow:0 0 0 4px #7fe8ff':'')+'"':'';
+if(x==null)return`<div class="${cls} em"${st}></div>`;return x===0?`<div class="${cls} bk"${c}${st}></div>`:`<div class="${cls}"${c}${st}><img alt="${x[0]} of ${SN[x[1]]}" src="${img(x[0],x[1])}"></div>`}
 const guide=()=>`<div class="box"><b>SPECIAL CARD GUIDE</b>${GUIDE.map(g=>`<div class="gd"><b>${g[0]}</b> ${g[3]}</div>`).join('')}<div class="gd">Effects work only on a card drawn from the draw pile.</div></div>`;
 function flow(h){const on={start:0,eff:1,tgt:1,ack:1,disc:2,cabo:3}[h],T=['Draw','Effect / Discard','Place face down','Call CABO'];return`<div class="box"><b>TURN FLOW</b>${T.map((t,i)=>`<div class="st ${on===i?'on':''}"><b>${i+1}</b>${t}</div>`).join('')}</div>`}
+let HLID=null,HLK=null,HLT0=0,HLE=-1;const HL_MS=1800;
+const hlOf=(i,s)=>HLE<0||!HLK?'':HLK.has(i+':'+s+':n')?'n':HLK.has(i+':'+s+':x')?'x':'';
 function fit(){const n=V&&mode=='game'?V.p.length:3,o=Math.max(n-1,1),W=innerWidth,H=innerHeight,nr=W<860,rows=nr?Math.ceil(o/2):o>3?2:1,cols=nr?Math.min(o,2):Math.ceil(o/rows),pw=(W-(nr?0:272)-36-(cols-1)*10)/cols,Hs=H-290;
 const A=Math.min((pw-40)/3.1,nr?99:(Hs-rows*84)/(rows*2+2.8)*.714),B=nr?0:Math.min((pw-62)/5.3,(Hs-rows*84)/(rows+2.8)*.714);
 const b=B>A,wo=Math.max(34,Math.min(b?B:A,nr?60:112)),wy=nr?Math.min(Math.max(wo*1.45,58),84):Math.min(wo*1.4,140),s=document.documentElement.style,set=(k,w)=>{s.setProperty('--'+k+'w',w+'px');s.setProperty('--'+k+'h',w*1.4+'px')};
 set('c',wy);set('o',wo);set('d',wo*1.1);s.setProperty('--oc',cols);s.setProperty('--hw',(b?wo*4+18:wo*2+6)+'px')}
-function render0(){const A=$('#app');ptsSync();if(!$('#alarm')){const e=document.createElement('div');e.id='alarm';document.body.appendChild(e)}document.body.classList.toggle('caboed',!!(V&&mode=='game'&&V.cb>=0&&!V.o));document.body.classList.toggle('inmenu',mode=='menu');fit();const sb=$('#hspd');if(sb){const on=!!(V&&mode=='game'&&V.hb);sb.classList.toggle('on',on);if(on){sb.textContent=V.sp+'x';sb.disabled=V.me!=0;sb.classList.toggle('fast',V.sp>1);sb.classList.toggle('slow',V.sp<1);sb.title=V.me==0?'Bot speed: click to change (1x, 1.5x, 2x, 3x, 0.5x)':'Bot speed (only the host can change it)'}}$('#rnd').textContent=V&&mode=='game'?'ROUND '+V.rd+(V.gm=='score'&&V.rn?'/'+V.rn:''):'';
-if(mode=='menu'){A.innerHTML=`<div id="mn"><div class="fan">${['F','V','M','C'].map((s,i)=>`<img style="--r:${-21+i*14}deg" src="${img('K',s)}" alt="">`).join('')}</div><div class="box big2"><p>Your name</p><input id="nm" maxlength="12" value="${esc(name)}" placeholder="Player"><button data-a="create">Create room</button><hr><p>Room code</p><input id="cd" placeholder="cabo-xxx"><button data-a="join" class="g">Join room</button><hr><button data-a="solo" class="g">Play solo vs bots</button><p class="hint" style="color:var(--dim);font-size:13px">Friends open this same page and enter the room code. The host must keep the page open.</p></div></div>`;fitMenu();return}
+function render0(){const A=$('#app');if(V&&V.hl&&V.hl.id!==HLID){HLID=V.hl.id;HLT0=performance.now();HLK=new Set(V.hl.s.map(a=>a.join(':')))}if(!V||!V.hl){HLID=null;HLK=null}HLE=HLK&&performance.now()-HLT0<HL_MS?(performance.now()-HLT0)/1000:-1;ptsSync();if(!$('#alarm')){const e=document.createElement('div');e.id='alarm';document.body.appendChild(e)}document.body.classList.toggle('caboed',!!(V&&mode=='game'&&V.cb>=0&&!V.o));document.body.classList.toggle('inmenu',mode=='menu');fit();const sb=$('#hspd');if(sb){const on=!!(V&&mode=='game'&&V.hb);sb.classList.toggle('on',on);if(on){sb.textContent=V.sp+'x';sb.disabled=V.me!=0;sb.classList.toggle('fast',V.sp>1);sb.classList.toggle('slow',V.sp<1);sb.title=V.me==0?'Bot speed: click to change (1x, 1.5x, 2x, 3x, 0.5x)':'Bot speed (only the host can change it)'}}$('#rnd').textContent=V&&mode=='game'?'ROUND '+V.rd+(V.gm=='score'&&V.rn?'/'+V.rn:''):'';
+if(mode=='menu'){A.innerHTML=`<div id="mn"><div class="fan">${['F','V','M','C'].map((s,i)=>`<img style="--r:${-21+i*14}deg" src="${img('K',s)}" alt="">`).join('')}</div><div class="box big2"><p>Your name</p><input id="nm" maxlength="12" value="${esc(name)}" placeholder="Player"><button data-a="create">Create room</button><hr><p>Room code</p><input id="cd" placeholder="cabo-xxx"><button data-a="join" class="g">Join room</button><hr><button data-a="solo" class="g">Play solo vs bots</button><button data-a="rank" class="g">Ranking</button><p class="hint" style="color:var(--dim);font-size:13px">Friends open this same page and enter the room code. The host must keep the page open.</p></div></div>`;fitMenu();return}
 if(mode=='lobby'){const me=L.p.find(p=>p.pid==myPid);A.innerHTML=`<div class="wrap lob"><div class="box lb"><div class="lbm"><div class="big"><span style="color:var(--dim)">ROOM:</span> ${esc(L.code||'solo')}</div>${L.code?'<button class="g" data-a="copy">Copy code</button>':''}${L.p.map(p=>`<div class="pl"><span>${esc(p.n)}${p.pid==myPid?' (you)':''}</span><span class="ok">${IC.dot} READY</span></div>`).join('')}
 ${host?`<p>Seats (bots fill empty ones)</p><select id="ns">${[2,3,4,5,6].map(n=>`<option ${n==NS?'selected':''}>${n}</option>`).join('')}</select>${gmRow()}${GM=='life'?lifeSl():scoreSl()}<p>Turn timer in seconds <b style="color:var(--dim);font-weight:400">(0 will remove the timer)</b></p><div class="tsr"><input type="range" id="ts" min="0" max="60" step="5" value="${TS}" aria-label="Turn timer"><input type="number" id="tn" min="0" max="60" step="5" value="${TS}" inputmode="numeric" aria-label="Turn timer in seconds"></div><ul class="nl"><li>If a turn timer runs out, a card is discarded and the turn is skipped.</li><li>Default setting is the intended experience, however no timer is recommended for first time playing!</li></ul></div><div class="lbb"><div class="btns"><button data-a="start">${IC.play} Start game</button><button class="g" data-a="defaults">${IC.reset} Default</button></div></div>`:`${gmInfo()}<p style="color:var(--dim)">Turn timer: ${TS?TS+' seconds':'off'}</p><p>Waiting for the host to start...</p></div>`}</div>${guide()}</div>`;return}
 if(!V)return;const v=V,me=v.me,n=v.p.length,mine=v.c==me&&!v.o,h=v.h,prev=v.pv;
 const can=(p,s)=>{if(v.p[p].s[s]==null||v.o)return false;if(h=='peek0')return p==me&&v.pk==0;if(!mine)return false;if(h=='disc')return p==me;if(h=='tgt'){const t=STEPS[v.k][v.st];return t=='o'?p==me:t=='x'?p!=me:true}return false};
 const panel=i=>{const q=v.p[i],you=i==me,sg=JSON.stringify(q.t),pp=LT[i]!=null&&LT[i]!==sg&&q.t,take=(LT[i]=sg,mine&&h=='start'&&i==prev&&q.t),tm=v.c==i&&!v.o&&h!='peek0'&&v.tr!=null?'<span class="tmr" id="tm"><span>'+Math.ceil(Math.max(0,TE-performance.now())/1000)+'</span></span>':'';
 return`<div class="pn ${you?'you':''} ${v.c==i&&!v.o&&h!='peek0'?'cur':''}${v.cb==i?' cabop':''}${q.dead?' dead':''}" data-seat="${i}" style="--ac:${COL[i%6]}">${v.cb==i?'<div class="cbrib">CABO!</div>':''}<div class="av">${AV[i%6]}</div><div class="nm">${you?'YOU':esc(q.n)}${v.cb==i?' <b class="tag">CABO</b>':''}${nmInfo(i,q)}${q.dead?'<small class="rs" style="color:#ff8a8a">OUT</small>':''}${q.off?'<small class="rs" style="color:#ff8a8a">OFFLINE</small>':''}${tm}</div>
-<div class="hand">${q.s.map((x,s)=>cardEl(x,{cl:can(i,s),p:i,s,sel:you&&v.sel.includes(s)&&h!='tgt',sm:!you})).join('')}</div>
+<div class="hand">${q.s.map((x,s)=>cardEl(x,{cl:can(i,s),p:i,s,sel:you&&v.sel.includes(s)&&h!='tgt',sm:!you,hl:hlOf(i,s),he:HLE})).join('')}</div>
 <div class="dp"><small>${take?'take':'discard'}</small>${q.t?cardEl(q.t,{dc:1,cl:take,a:'take',p:i,s:0,pop:pp}):'<div class="c dc em"></div>'}</div></div>`};
 let b='';if(h=='peek0'&&v.pk==1)b='<button data-a="hide">Hide and start</button>';
 if(mine){if(h=='eff')b='<button data-a="use">'+IC.play+' Use effect</button><button class="g" data-a="skip">Skip effect</button>';
@@ -553,19 +603,17 @@ if(h=='ack')b='<button data-a="ack">OK</button>';
 if(h=='disc')b=`<button data-a="conf" ${v.sel.length?'':'disabled'}>${v.sel.length>1?'Discard matching':'Replace selected'}</button><button class="g" data-a="drop">Discard drawn</button>`;
 if(h=='cabo')b=(v.cb<0?'<button class="cb" data-a="cabo">Call CABO</button>':'')+'<button class="g" data-a="end">End turn</button>'}
 if(v.o&&me==0)b='<button data-a="again">'+IC.play+' '+(v.fin?'New match':'Next round')+'</button>';
-const sgD=JSON.stringify(v.d),dp=v.d!==null&&sgD!==LD,mp=v.m!==LM;LD=sgD;LM=v.m;if(v.o&&!LO){v.fin?confettiBig():confetti();if(v.fin)sfx('VictorySound')}LO=v.o;let mid;if(v.o&&v.gm!='life'){const o=v.p.map((q,i)=>i).sort((a,c)=>v.tt[a]-v.tt[c]);mid=`<div class="box" style="width:100%"><b>${v.fin?'FINAL RESULTS':'ROUND RESULTS'}</b>${v.fin?(()=>{const mn=Math.min(...v.p.map((_,i)=>v.tt[i]||0)),w=v.p.filter((_,i)=>(v.tt[i]||0)==mn).map(p=>esc(p.n));return '<p class="wn">'+(w.length>1?'TIE: ':'WINNER: ')+w.join(', ')+'</p>'})():''}<table><tr><th>#</th><th>Player</th><th>Cards</th><th>Round</th><th>Total</th></tr>${o.map((i,k)=>`<tr class="rw ${v.tt[i]==v.tt[o[0]]?'w':''}" style="animation-delay:${k*.15}s"><td>${k+1}</td><td>${esc(v.p[i].n)}</td><td>${v.p[i].b}</td><td>${v.p[i].x}</td><td>${v.tt[i]}</td></tr>`).join('')}</table><p>${esc(v.m)}</p>${b}</div>`}
-else if(v.o){const o=v.p.map((q,i)=>i).sort((a,c)=>(v.p[c].lv-v.p[a].lv)||(v.p[a].b-v.p[c].b));mid=`<div class="box" style="width:100%"><b>${v.fin?'GAME OVER':'ROUND RESULTS'}</b>${v.fin?(()=>{const w=v.p.filter(q=>!q.dead).map(q=>esc(q.n));return '<p class="wn">LAST ONE ALIVE: '+w.join(', ')+'</p>'})():''}<table><tr><th>#</th><th>Player</th><th>Cards</th><th>Lost</th><th>Lives</th></tr>${o.map((i,k)=>{const q=v.p[i],out=!q.s.length;return `<tr class="rw ${!out&&!q.dead&&!q.lx?'w':''}" style="animation-delay:${k*.15}s"><td>${k+1}</td><td>${esc(q.n)}</td><td>${out?'—':q.b}</td><td>${out?'':(q.lx?'-'+q.lx:'0')}</td><td>${q.dead?'OUT':'<span class="hp" style="margin:0">'+hearts(q.lv,v.lm)+'</span>'}</td></tr>`}).join('')}</table><p>${esc(v.m)}</p>${b}</div>`}
+const sgD=JSON.stringify(v.d),dp=v.d!==null&&sgD!==LD,mp=v.m!==LM;LD=sgD;LM=v.m;if(v.o&&!LO){v.fin?confettiBig():confetti();if(v.fin)sfx('VictorySound')}LO=v.o;let mid;if(v.o&&v.gm!='life'){const o=v.p.map((q,i)=>i).sort((a,c)=>v.tt[a]-v.tt[c]);mid=`<div class="box" style="width:100%"><b>${v.fin?'FINAL RESULTS':'ROUND RESULTS'}</b>${v.fin?(()=>{const mn=Math.min(...v.p.map((_,i)=>v.tt[i]||0)),w=v.p.filter((_,i)=>(v.tt[i]||0)==mn).map(p=>esc(p.n));return '<p class="wn">'+(w.length>1?'TIE: ':'WINNER: ')+w.join(', ')+'</p>'})():''}<table><tr><th>#</th><th>Player</th><th>Cards</th><th>Round</th><th>Total</th></tr>${o.map((i,k)=>`<tr class="rw ${v.tt[i]==v.tt[o[0]]?'w':''}" style="animation-delay:${k*.15}s"><td>${k+1}</td><td>${esc(v.p[i].n)}</td><td>${v.p[i].b}</td><td>${v.p[i].x}</td><td>${v.tt[i]}</td></tr>`).join('')}</table><p>${esc(v.m)}</p>${b}<button class="g" data-a="rank">Ranking</button></div>`}
+else if(v.o){const o=v.p.map((q,i)=>i).sort((a,c)=>(v.p[c].lv-v.p[a].lv)||(v.p[a].b-v.p[c].b));mid=`<div class="box" style="width:100%"><b>${v.fin?'GAME OVER':'ROUND RESULTS'}</b>${v.fin?(()=>{const w=v.p.filter(q=>!q.dead).map(q=>esc(q.n));return '<p class="wn">LAST ONE ALIVE: '+w.join(', ')+'</p>'})():''}<table><tr><th>#</th><th>Player</th><th>Cards</th><th>Lost</th><th>Lives</th></tr>${o.map((i,k)=>{const q=v.p[i],out=!q.s.length;return `<tr class="rw ${!out&&!q.dead&&!q.lx?'w':''}" style="animation-delay:${k*.15}s"><td>${k+1}</td><td>${esc(q.n)}</td><td>${out?'—':q.b}</td><td>${out?'':(q.lx?'-'+q.lx:'0')}</td><td>${q.dead?'OUT':'<span class="hp" style="margin:0">'+hearts(q.lv,v.lm)+'</span>'}</td></tr>`}).join('')}</table><p>${esc(v.m)}</p>${b}<button class="g" data-a="rank">Ranking</button></div>`}
 else mid=`<div class="col">DRAW PILE<b>${v.dn}</b>${cardEl(v.dn?0:null,{cl:mine&&h=='start',a:'draw',p:0,s:0,pile:1})}</div>${v.d!==null?`<div class="col">${mine?'YOU DREW':esc(v.p[v.c].n)+' DREW'}${cardEl(v.d,{pop:dp})}</div>`:''}<div class="say"><p class="${mp?'pop':''}">${esc(v.m)}</p>${b}<div class="lg">${v.lg.map(esc).join('<br>')}</div></div>`;
 A.innerHTML=`<div class="wrap"><div><div id="opps">${Array.from({length:n-1},(_,k)=>panel((me+1+k)%n)).join('')}</div><div class="felt">${mid}</div>${panel(me)}</div><aside>${flow(mine?h:'')}<br>${guide()}</aside></div>`}
 (function tick(){const e=document.getElementById('tm');if(e&&TE){const r=Math.max(0,TE-performance.now()),f=r/((V&&V.tm)||1);e.style.setProperty('--p',((1-f)*100).toFixed(2)+'%');e.style.setProperty('--c',f>.5?'#4ade80':f>.25?'#f2b632':'#ff5a5a');e.firstChild.textContent=Math.ceil(r/1000);if(f<=.25){if(!REDP){REDP=1;sfx('TimerEnding')}}else REDP=0}else REDP=0;requestAnimationFrame(tick)})();
 const PX=(rows,cls)=>{let d='';rows.forEach((r,y)=>{let x=0;while(x<r.length){if(r[x]=='X'){let w=1;while(r[x+w]=='X')w++;d+='M'+x+' '+y+'h'+w+'v1h-'+w+'z';x+=w}else x++}});return '<svg class="ic '+(cls||'')+'" viewBox="0 0 '+rows[0].length+' '+rows.length+'" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>'};
 const IC={undo:PX(["............", "...X........", "..XX........", ".XXXXXXXXXXX", ".XXXXXXXXXXX", "..XX......XX", "...X......XX", "..........XX", "..........XX", "..XXXXXXXXXX", "..XXXXXXXXXX", "............"]),play:PX(["X....", "XX...", "XXX..", "XXXX.", "XXXXX", "XXXX.", "XXX..", "XX...", "X...."]),back:PX(["....X", "...XX", "..XXX", ".XXXX", "XXXXX", ".XXXX", "..XXX", "...XX", "....X"]),dot:PX([".XXX.", "XXXXX", "XXXXX", "XXXXX", ".XXX."]),reset:PX(["...............", ".....XXXXX.....", "...XXXXXXXXX...", "..XXX.....XXX..", "..XX.......XXXX", "..X........XXXX", "..........XXXXX", "XXX.........XXX", "XXXXX..........", "XXXX........X..", "XXXX.......XX..", "..XXX.....XXX..", "...XXXXXXXXX...", ".....XXXXX.....", "..............."])},AV=[PX(["....X....", "...XXX...", "...XXX...", "..XXXXX..", "..XXXXX..", ".XXXXXXX.", ".XXXXXXX.", "XXXXXXXXX", "XXXXXXXXX"]),PX(["..XXXXX..", ".X.....X.", "X..XXX..X", "X.XXXXX.X", "X.XXXXX.X", "X.XXXXX.X", "X..XXX..X", ".X.....X.", "..XXXXX.."]),PX([".........", ".X...X...", "X.X.X.X..", "...X...X.", ".........", ".X...X...", "X.X.X.X..", "...X...X.", "........."]),PX(["..XXXXX..", ".XXXXXXX.", "XXXXXXXXX", "XXXXXXXXX", "XXXXXXXXX", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX.."]),PX(["....X....", "...XXX...", "..XXXXX..", ".XXXXXXX.", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."]),PX(["....X....", "....X....", "...XXX...", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "..XX.XX..", ".XX...XX.", ".X.....X."])];
 const RULES={en:`# 1. OBJECTIVE
-[S]The objective of CABO is to finish the round with the lowest total value across your four cards.
-[S]At the beginning of the game, you only know the values of some of your own cards. You must memorize their positions, use special card abilities to gather information, observe your opponents, and replace high-value cards whenever possible.
-[L]The objective of CABO is to be the last player still alive.
-[L]Every player starts the game with the same number of lives (1–5, chosen by the host before the game). Each round, you try to keep the total value of your four cards as low as possible, because the player with the lowest total is protected from losing lives.
-[L]At the beginning of each round, you only know the values of some of your own cards. You must memorize their positions, use special card abilities to gather information, observe your opponents, and replace high-value cards whenever possible.
+The objective of CABO is to finish the round with the lowest total value across your four cards.
+At the beginning of the game, you only know the values of 2 of your own cards. You must memorize their positions, use special card abilities to gather information, observe your opponents, and replace high-value cards whenever possible.
+
 When you believe your total score is the lowest, you may call “CABO!” to end your participation in the round. All other players then receive one final turn.
 If your call is correct, you receive a reward. If your call is incorrect, you receive a penalty. (Reference sections 8 to 10)
 # 2. NUMBER OF PLAYERS
@@ -576,7 +624,6 @@ CABO supports 2–6 players.
 3. Place your four cards face down in front of you.
 4. Keep your four cards in fixed positions throughout the round. You may not rearrange them unless an ability specifically allows it.
 5. Place the appropriate discard piles face up so that players can take cards from them according to the turn rules.
-[L]6. Every player starts with the same number of lives (1–5), chosen by the host before the game.
 ## First Turn
 At the beginning of the round, each player may:
 1. Secretly look at two of their four cards.
@@ -599,77 +646,37 @@ Each card contributes its value to your total score. The card values are determi
 • *Q* = *12 points*
 • *K* = *13 points*, except for the {V:KING OF VOID}, which is worth *0 points*.
 # 5. SPECIAL ABILITY CARDS
-Special ability cards are the *7*, *8*, *9*, {F:King of Flame}, {C:King of Coin}, and {M:King of Mist}.
-*A special ability can only be activated when the card is drawn directly from the draw pile.*
-After drawing a card with an ability, you may choose whether to use its ability. If you do not use it, proceed with your turn without activating that ability.
-Cards taken from another player's discard pile do not activate special abilities.
+Only the *7*, *8*, *9*, {F:King of Flame}, {C:King of Coin}, and {M:King of Mist} have abilities.
+An ability activates only when you draw the card from the draw pile, and using it is optional. Cards taken from a discard pile never activate abilities.
 ## *7* — PEEK AT YOUR OWN CARD
-When you draw a *7* from the draw pile, you may:
-• Choose one of your four cards.
-• Secretly look at its value.
-• Return it face down to its original position.
+Secretly look at one of your own cards, then return it face down.
 ## *8* — SPY ON AN OPPONENT
-When you draw an *8* from the draw pile, you may:
-• Choose another player.
-• Choose one of that player's four cards.
-• Secretly look at its value.
-• Return the card face down to its original position.
+Secretly look at one card of another player, then return it face down.
 ## *9* — SWAP CARDS
-When you draw a *9* from the draw pile, you may:
-• Choose one of your four cards.
-• Choose one card belonging to another player.
-• Swap the two cards.
+Swap one of your cards with one card of another player.
 ## {F:King of Flame} — SEE A TOTAL
-When you draw the {F:King of Flame} from the draw pile, you may secretly learn the total value of any player's four cards, including your own.
-You learn the total score without revealing the individual cards.
+Secretly learn the total value of any player's four cards, yours included. You do not see the individual cards.
 ## {C:King of Coin} — SWAP FOR THEIR LOWEST CARD
-When you draw the {C:King of Coin} from the draw pile, you may:
-• Choose one of your four cards.
-• Choose another player.
-• Swap your chosen card with that player's lowest-value card.
-If several of that player's cards share the lowest value, the leftmost card is selected.
-Neither card is revealed during the swap.
+Swap one of your cards with another player's lowest-value card. If several tie for lowest, the leftmost is chosen. Neither card is revealed.
 ## {M:King of Mist} — SHUFFLE CARDS
-When you draw the {M:King of Mist} from the draw pile, you may choose any player, including yourself, and shuffle all four of that player's cards.
-Return the cards face down. Their positions are now unknown.
+Shuffle all four cards of any player, yourself included, and return them face down. Their positions are now unknown.
 ## {V:KING OF VOID} — NO ABILITY
-The {V:KING OF VOID} is worth *0 points* and has no special ability.
+Worth *0 points*, with no ability.
 # 6. TAKING A TURN
-Players take turns in the agreed playing order.
-During your turn, you draw or take one card, resolve any applicable ability, choose whether to discard one card or multiple cards, and finish by placing the acquired card face down on your table.
-## Step 1 — Obtain One Card
-Choose one of the following sources:
-### Option A — Draw from the Draw Pile
-1. Draw one card from the draw pile.
-2. Look at the card you drew.
-3. If it has a special ability, decide whether to activate that ability.
-4. Resolve the ability if you choose to use it.
-5. Proceed to Step 2.
-### Option B — Take from Another Player's Discard Pile
-[S]Take the face-up card from the discard pile of the player immediately before you in the playing order.
-[L]Take the face-up card from the discard pile of the player immediately before you in the playing order who is still in the game.
-This card does not activate a special ability, even if it is a special card.
-Proceed directly to Step 2.
-## Step 2 — Discard One Card or Multiple Cards
-Choose whether to discard one of your existing cards or attempt to discard multiple cards.
-### Option A — Discard One Card
-Choose one of your four cards to discard.
-Place that card face up on the appropriate discard pile.
-Proceed to Step 3.
-### Option B — Discard Multiple Cards
-You may attempt to discard multiple cards that you believe have the same value.
-After selecting the cards, check whether all the selected cards actually have the same value.
-• *If all selected cards have the same value:* Discard the matching cards and proceed to Step 3.
-• *If the selected cards do not all have the same value:* Follow the incorrect-discard procedure described below.
-### Incorrect-Discard Procedure
-If the selected cards do not all have the same value, you must keep {W:ALL} the cards involved in the attempted discard.
+On your turn, you get one card, discard, then place the card you got face down on your table.
+## Step 1 — Draw a Card
+Choose from either:
+• *Draw pile:* Draw a card and look at it. If it has an ability, you may use it now.
+• *Opponent's discard pile:* Take the face-up card from the discard pile of the player immediately before you in the playing order. It doesn't activate an ability.
 
-## Step 3 — Place the Acquired Card
-After completing the discard procedure, place the card obtained during Step 1 face down on your table.
-Keep the positions of your other cards unchanged unless a special ability explicitly changes them.
+## Step 2 — Discard
+Choose one:
+• *Discard one:* Place one of your four cards face up on the appropriate discard pile.
+• *Discard several:* Select cards you believe share the same value. If they all match, discard them. If not, keep {W:ALL} cards including the one you just drew.
+## Step 3 — Place the Card
+Place the card from Step 1 face down on your table. Your other cards stay where they are unless an ability moves them.
 ## Step 4 — Call CABO or End Your Turn
-After completing your card actions, you may call “CABO!” if you believe your total score is the lowest.
-If you do not call CABO, your turn ends and play passes to the next player.
+If you believe your total is the lowest, you may call “CABO!”. Otherwise, your turn ends and play passes to the next player.
 # 7. CALLING “CABO!”
 When you believe your total score is the lowest, you may call:
 *“CABO!”*
@@ -702,13 +709,9 @@ The player with the lowest total score wins the round.
 The winner does not receive the CABO reward because no successful CABO call was made.
 {LF:In Life mode:}
 Every player loses 1 life, except the player (or players) with the lowest total score, who lose no lives.
-[L]# 11. ELIMINATION AND WINNING
-[L]A player who has no lives left is eliminated. An eliminated player stops playing, loses their cards, and is skipped in the playing order. They may keep watching the game.
-[L]When you take a card from a discard pile, the player “immediately before you” is the previous player who is still in the game.
-[L]The player with the lowest total score never loses a life when a CABO call is wrong or when the draw pile runs out, so at least one player always survives each round.
-[L]The game ends when only one player is still alive. That player wins the game.
-[S]# 11. QUICK REFERENCE
-[L]# 12. QUICK REFERENCE
+
+# 11. QUICK REFERENCE
+
 ## Card — Ability When Drawn from the Draw Pile
 • {V:KING OF VOID} — *0 points*, no ability.
 • {F:King of Flame} — *13 points*; secretly learn any player's total.
@@ -724,22 +727,17 @@ Every player loses 1 life, except the player (or players) with the lowest total 
 3. Only a special card drawn directly from the draw pile can activate its ability.
 4. Taking a card from another player's discard pile does not activate its ability.
 5. Multiple cards can only be discarded successfully if all selected cards have the same value.
-[S]6. Call CABO at the right time to attempt to earn the reward.
-[L]6. A correct CABO call makes every other player lose 1 life. A wrong call costs you 2 lives.
-[L]7. The player with the lowest total is protected when a CABO call is wrong or the draw pile runs out.
-[L]8. The last player still alive wins the game.
+Call CABO at the right time to attempt to earn an advantage.
 ## THE ULTIMATE GOAL
 Remember your cards.
 Read your opponents.
 Replace your high-value cards.
 And most importantly — *CALL “CABO” AT THE RIGHT TIME!*`,vi:`# 1. MỤC TIÊU TRÒ CHƠI
-[S]Mục tiêu của CABO là kết thúc vòng chơi với tổng giá trị bốn lá bài của bạn thấp nhất.
-[S]Ngay từ đầu, bạn chỉ biết giá trị của một vài lá bài của mình. Bạn phải ghi nhớ vị trí của chúng, dùng khả năng của các lá bài đặc biệt để thu thập thông tin, quan sát đối thủ và thay thế các lá bài giá trị cao bất cứ khi nào có thể.
-[L]Mục tiêu của CABO là trở thành người chơi cuối cùng còn sống sót.
-[L]Mọi người chơi bắt đầu trò chơi với cùng một số mạng (1–5, do chủ phòng chọn trước khi chơi). Mỗi vòng, bạn cố giữ tổng giá trị bốn lá bài của mình thật thấp, vì người có tổng điểm thấp nhất sẽ được bảo vệ khỏi việc mất mạng.
-[L]Đầu mỗi vòng, bạn chỉ biết giá trị của một vài lá bài của mình. Bạn phải ghi nhớ vị trí của chúng, dùng khả năng của các lá bài đặc biệt để thu thập thông tin, quan sát đối thủ và thay thế các lá bài giá trị cao bất cứ khi nào có thể.
+Mục tiêu của CABO là kết thúc vòng chơi với tổng giá trị bốn lá bài của bạn thấp nhất.
+Ngay từ đầu, bạn chỉ biết giá trị của 2 lá bài của mình. Bạn phải ghi nhớ vị trí của chúng, dùng khả năng của các lá bài đặc biệt để thu thập thông tin, quan sát đối thủ và thay thế các lá bài giá trị cao bất cứ khi nào có thể.
+
 Khi tin rằng tổng điểm của mình là thấp nhất, bạn có thể hô “CABO!” để kết thúc phần tham gia của mình trong vòng chơi. Tất cả người chơi còn lại sẽ có thêm đúng một lượt cuối cùng.
-Nếu dự đoán của bạn đúng, bạn nhận phần thưởng. Nếu dự đoán sai, bạn nhận hình phạt. (Xem các mục 8 đến 10)
+Dự đoán đúng sẽ được thưởng, nhưng ngược lại bạn sẽ bị phạt khi đoán sai. (Xem các mục 8 đến 10)
 # 2. SỐ LƯỢNG NGƯỜI CHƠI
 CABO dành cho 2–6 người chơi.
 # 3. CHUẨN BỊ TRÒ CHƠI
@@ -748,7 +746,6 @@ CABO dành cho 2–6 người chơi.
 3. Đặt bốn lá bài úp trước mặt.
 4. Giữ bốn lá bài ở các vị trí cố định trong suốt vòng chơi. Bạn không được sắp xếp lại chúng, trừ khi một khả năng đặc biệt cho phép.
 5. Đặt các chồng bài thải ngửa lên để người chơi có thể lấy bài từ đó theo luật của lượt chơi.
-[L]6. Mọi người chơi bắt đầu với cùng một số mạng (1–5), do chủ phòng chọn trước khi chơi.
 ## Lượt đầu tiên
 Khi bắt đầu vòng chơi, mỗi người chơi có thể:
 1. Bí mật xem hai trong bốn lá bài của mình.
@@ -771,77 +768,36 @@ Mỗi lá bài đóng góp giá trị của nó vào tổng điểm của bạn.
 • *Q* = *12 điểm*
 • *K* = *13 điểm*, trừ {V:KING OF VOID} có giá trị *0 điểm*.
 # 5. CÁC LÁ BÀI CHỨC NĂNG
-Các lá bài chức năng gồm *7*, *8*, *9*, {F:King of Flame}, {C:King of Coin} và {M:King of Mist}.
-*Khả năng đặc biệt chỉ được kích hoạt khi lá bài được rút trực tiếp từ chồng bài rút.*
-Sau khi rút một lá bài có khả năng đặc biệt, bạn được chọn dùng hoặc không dùng khả năng đó. Nếu không dùng, bạn tiếp tục lượt chơi mà không kích hoạt khả năng ấy.
-Các lá bài lấy từ chồng bài thải của người chơi khác không kích hoạt khả năng đặc biệt.
+Chỉ có *7*, *8*, *9*, {F:King of Flame}, {C:King of Coin} và {M:King of Mist} có khả năng đặc biệt.
+Khả năng chỉ được kích hoạt khi bạn rút lá bài trực tiếp từ chồng bài rút, và việc dùng khả năng là tùy chọn. Bài lấy từ chồng bài thải không kích hoạt khả năng.
 ## *7* — XEM BÀI CỦA MÌNH
-Khi rút được lá *7* từ chồng bài rút, bạn có thể:
-• Chọn một trong bốn lá bài của mình.
-• Bí mật xem giá trị của lá bài đó.
-• Úp lá bài lại đúng vị trí ban đầu.
+Bí mật xem một lá bài của mình, rồi úp lại.
 ## *8* — DO THÁM ĐỐI THỦ
-Khi rút được lá *8* từ chồng bài rút, bạn có thể:
-• Chọn một người chơi khác.
-• Chọn một trong bốn lá bài của người chơi đó.
-• Bí mật xem giá trị của lá bài.
-• Úp lá bài lại đúng vị trí ban đầu.
+Bí mật xem một lá bài của người chơi khác, rồi úp lại.
 ## *9* — ĐỔI BÀI
-Khi rút được lá *9* từ chồng bài rút, bạn có thể:
-• Chọn một trong bốn lá bài của mình.
-• Chọn một lá bài của người chơi khác.
-• Đổi hai lá bài cho nhau.
+Đổi một lá bài của mình với một lá bài của người chơi khác.
 ## {F:King of Flame} — XEM TỔNG ĐIỂM
-Khi rút được {F:King of Flame} từ chồng bài rút, bạn có thể bí mật biết tổng giá trị bốn lá bài của bất kỳ người chơi nào, kể cả của chính mình.
-Bạn chỉ biết tổng điểm, không thấy từng lá bài riêng lẻ.
+Bí mật biết tổng giá trị bốn lá bài của bất kỳ người chơi nào, kể cả chính mình. Bạn không thấy từng lá bài riêng lẻ.
 ## {C:King of Coin} — ĐỔI LẤY LÁ THẤP NHẤT
-Khi rút được {C:King of Coin} từ chồng bài rút, bạn có thể:
-• Chọn một trong bốn lá bài của mình.
-• Chọn một người chơi khác.
-• Đổi lá bài bạn đã chọn lấy lá bài có giá trị thấp nhất của người chơi đó.
-Nếu người chơi đó có nhiều lá bài cùng giá trị thấp nhất, lá bài ngoài cùng bên trái sẽ được chọn.
-Không lá bài nào bị lật lên khi đổi.
+Đổi một lá bài của mình với lá bài có giá trị thấp nhất của người chơi khác. Nếu nhiều lá cùng thấp nhất, chọn lá ngoài cùng bên trái. Không lá bài nào bị lật lên.
 ## {M:King of Mist} — XÁO BÀI
-Khi rút được {M:King of Mist} từ chồng bài rút, bạn có thể chọn bất kỳ người chơi nào, kể cả chính mình, và xáo trộn cả bốn lá bài của người chơi đó.
-Úp các lá bài lại. Từ lúc này, vị trí của các lá bài không còn ai biết.
+Xáo trộn cả bốn lá bài của bất kỳ người chơi nào, kể cả chính mình, rồi úp lại. Từ lúc này, vị trí các lá bài không còn ai biết.
 ## {V:KING OF VOID} — KHÔNG CÓ KHẢ NĂNG
-{V:KING OF VOID} có giá trị *0 điểm* và không có khả năng đặc biệt.
+Có giá trị *0 điểm*, không có khả năng đặc biệt.
 # 6. CÁCH THỰC HIỆN MỘT LƯỢT
-Người chơi lần lượt thực hiện lượt chơi theo thứ tự đã thống nhất.
-Trong lượt của mình, bạn rút hoặc lấy một lá bài, thực hiện khả năng đặc biệt nếu có, chọn bỏ một lá bài hoặc nhiều lá bài, và kết thúc bằng việc đặt lá bài vừa có được úp xuống bàn của mình.
+Trong lượt của mình, bạn lấy một lá bài, bỏ bài, rồi đặt lá bài vừa lấy úp xuống bàn.
 ## Bước 1 — Lấy một lá bài
-Chọn một trong các nguồn sau:
-### Lựa chọn A — Rút từ chồng bài rút
-1. Rút một lá bài từ chồng bài rút.
-2. Xem lá bài bạn vừa rút.
-3. Nếu lá bài có khả năng đặc biệt, hãy quyết định có kích hoạt khả năng đó hay không.
-4. Thực hiện khả năng đó nếu bạn chọn dùng.
-5. Chuyển sang Bước 2.
-### Lựa chọn B — Lấy từ chồng bài thải của người chơi khác
-[S]Lấy lá bài đang ngửa trên chồng bài thải của người chơi ngồi ngay trước bạn theo thứ tự chơi.
-[L]Lấy lá bài đang ngửa trên chồng bài thải của người chơi ngồi ngay trước bạn theo thứ tự chơi mà vẫn còn trong cuộc.
-Lá bài này không kích hoạt khả năng đặc biệt, kể cả khi đó là lá bài đặc biệt.
-Chuyển thẳng sang Bước 2.
-## Bước 2 — Bỏ một lá bài hoặc nhiều lá bài
-Chọn bỏ một trong các lá bài đang có hoặc thử bỏ nhiều lá bài cùng lúc.
-### Lựa chọn A — Bỏ một lá bài
-Chọn một trong bốn lá bài của bạn để bỏ.
-Đặt lá bài đó ngửa lên chồng bài thải tương ứng.
-Chuyển sang Bước 3.
-### Lựa chọn B — Bỏ nhiều lá bài
-Bạn có thể thử bỏ nhiều lá bài mà bạn cho rằng có cùng giá trị.
-Sau khi chọn các lá bài, hãy kiểm tra xem tất cả các lá đã chọn có thật sự cùng giá trị hay không.
-• *Nếu tất cả các lá đã chọn có cùng giá trị:* Bỏ các lá bài giống nhau đó và chuyển sang Bước 3.
-• *Nếu các lá đã chọn không cùng giá trị:* Thực hiện quy trình bỏ bài sai được nêu dưới đây.
-### Quy trình bỏ bài sai
-Nếu các lá đã chọn không cùng giá trị, bạn phải giữ lại {W:TẤT CẢ} các lá bài liên quan trong lần thử bỏ bài đó.
-
-## Bước 3 — Đặt lá bài vừa có được
-Sau khi hoàn thành việc bỏ bài, hãy đặt lá bài đã lấy ở Bước 1 úp xuống bàn của bạn.
-Giữ nguyên vị trí các lá bài khác, trừ khi một khả năng đặc biệt thay đổi chúng một cách rõ ràng.
+Chọn một nguồn:
+• *Chồng bài rút:* Rút một lá và xem. Nếu lá bài có khả năng đặc biệt, bạn có thể dùng ngay.
+• *Chồng bài thải:* Lấy lá bài đang ngửa trên chồng bài thải của người chơi ngồi ngay trước bạn theo thứ tự chơi. Lá này không kích hoạt khả năng.ớ
+## Bước 2 — Bỏ bài
+Chọn một:
+• *Bỏ một lá:* Đặt một trong bốn lá bài của bạn ngửa lên chồng bài thải tương ứng.
+• *Bỏ nhiều lá:* Chọn các lá bài bạn cho là cùng giá trị. Nếu tất cả giống nhau, bỏ chúng đi. Nếu sai, bạn phải giữ lại {W:TẤT CẢ} các lá kể cả lá bạn vừa bốc.
+## Bước 3 — Đặt lá bài vừa lấy
+Đặt lá bài đã lấy ở Bước 1 úp xuống bàn. Các lá bài khác giữ nguyên vị trí, trừ khi một khả năng đặc biệt thay đổi chúng.
 ## Bước 4 — Hô CABO hoặc kết thúc lượt
-Sau khi hoàn thành các thao tác với bài, bạn có thể hô “CABO!” nếu tin rằng tổng điểm của mình là thấp nhất.
-Nếu không hô CABO, lượt của bạn kết thúc và lượt chơi chuyển sang người kế tiếp.
+Nếu tin rằng tổng điểm của mình là thấp nhất, bạn có thể hô “CABO!”. Nếu không, lượt của bạn kết thúc và chuyển sang người kế tiếp.
 # 7. HÔ “CABO!”
 Khi tin rằng tổng điểm của mình là thấp nhất, bạn có thể hô:
 *“CABO!”*
@@ -852,15 +808,15 @@ Khi một người chơi hô CABO:
 • Tất cả người chơi còn trong cuộc lật bốn lá bài của mình và tính tổng điểm.
 # 8. KHI NGƯỜI HÔ CABO ĐÚNG
 Lời hô CABO được xem là đúng nếu người hô có tổng điểm thấp nhất sau tất cả các lượt cuối. Nếu nhiều người cùng có tổng điểm thấp nhất, người hô vẫn được tính là thấp nhất.
-{SC:Chế độ Score:}
+{SC:Score mode:}
 Người hô nhận phần thưởng CABO đã được thiết lập trước khi bắt đầu trò chơi. Các mức thưởng/phạt có thể chọn là 5, 10, 15 hoặc 20 điểm.
-{LF:Chế độ Life:}
+{LF:Life mode:}
 Mọi người chơi khác mất 1 mạng. Người hô không mất mạng nào.
 # 9. KHI NGƯỜI HÔ CABO SAI
 Lời hô CABO bị xem là sai nếu có người chơi khác có tổng điểm thấp hơn người hô.
-{SC:Chế độ Score:}
+{SC:Score mode:}
 Người hô nhận hình phạt CABO đã được thiết lập trước khi bắt đầu trò chơi. Các mức thưởng/phạt có thể chọn là 5, 10, 15 hoặc 20 điểm.
-{LF:Chế độ Life:}
+{LF:Life mode:}
 • Người hô mất 2 mạng.
 • Mọi người chơi khác mất 1 mạng, trừ người (hoặc những người) có tổng điểm thấp nhất, những người này không mất mạng nào.
 # 10. KHI CHỒNG BÀI RÚT HẾT
@@ -869,18 +825,12 @@ Tất cả người chơi còn trong cuộc:
 1. Lật bốn lá bài của mình.
 2. Tính tổng điểm.
 3. So sánh điểm của mọi người.
-{SC:Chế độ Score:}
+{SC:Score mode:}
 Người có tổng điểm thấp nhất thắng vòng chơi.
 Người thắng không nhận phần thưởng CABO vì không có lời hô CABO thành công nào.
-{LF:Chế độ Life:}
-Mỗi người chơi mất 1 mạng, trừ người (hoặc những người) có tổng điểm thấp nhất, những người này không mất mạng nào.
-[L]# 11. BỊ LOẠI VÀ CHIẾN THẮNG
-[L]Người chơi hết mạng bị loại. Người bị loại ngừng chơi, mất các lá bài của mình và bị bỏ qua trong thứ tự chơi. Họ vẫn có thể ngồi xem tiếp.
-[L]Khi lấy bài từ chồng bài thải, người chơi “ngồi ngay trước bạn” là người chơi trước đó mà vẫn còn trong cuộc.
-[L]Người có tổng điểm thấp nhất không bao giờ mất mạng khi lời hô CABO sai hoặc khi chồng bài rút hết, nên mỗi vòng luôn có ít nhất một người sống sót.
-[L]Trò chơi kết thúc khi chỉ còn một người chơi còn sống. Người đó thắng trò chơi.
-[S]# 11. TÓM TẮT NHANH
-[L]# 12. TÓM TẮT NHANH
+{LF:Life mode:}
+Mỗi người chơi mất 1 mạng, trừ người (hoặc những người) có tổng điểm thấp nhất.
+# 11. TÓM TẮT NHANH
 ## Lá bài — Khả năng khi rút từ chồng bài rút
 • {V:KING OF VOID} — *0 điểm*, không có khả năng đặc biệt.
 • {F:King of Flame} — *13 điểm*; bí mật biết tổng điểm của bất kỳ người chơi nào.
@@ -892,14 +842,11 @@ Mỗi người chơi mất 1 mạng, trừ người (hoặc những người) c�
 • Các lá bài khác — Không có khả năng đặc biệt.
 ## Hãy nhớ các nguyên tắc quan trọng
 1. Mỗi người chơi có bốn lá bài với vị trí cố định, trừ khi một khả năng thay đổi chúng.
-2. Đầu vòng chơi, mỗi người chơi bí mật xem hai lá bài.
+2. Đầu vòng chơi, mỗi người chơi bí mật xem 2 lá bài.
 3. Chỉ lá bài đặc biệt được rút trực tiếp từ chồng bài rút mới kích hoạt được khả năng.
 4. Lấy bài từ chồng bài thải của người chơi khác không kích hoạt khả năng của lá bài đó.
-5. Chỉ bỏ được nhiều lá bài thành công khi tất cả các lá đã chọn có cùng giá trị.
-[S]6. Hô CABO đúng lúc để cố giành phần thưởng.
-[L]6. Hô CABO đúng khiến mọi người chơi khác mất 1 mạng. Hô sai khiến bạn mất 2 mạng.
-[L]7. Người có tổng điểm thấp nhất được bảo vệ khi lời hô CABO sai hoặc khi chồng bài rút hết.
-[L]8. Người chơi cuối cùng còn sống sẽ thắng trò chơi.
+5. Chỉ bỏ được nhiều lá bài khi tất cả các lá đã chọn có cùng giá trị.
+6. Hô CABO đúng lúc để giành lợi thế.
 ## MỤC TIÊU CUỐI CÙNG
 Nhớ bài của mình.
 Đọc bài của đối thủ.
@@ -913,7 +860,7 @@ function fitMenu(){const m=$('#mn'),a=$('#app');if(!m||!a)return;m.style.transfo
 $('[data-a=rback]').innerHTML=IC.back+' Back';$('#hback').innerHTML=IC.undo+'<span>BACK</span>';
 if(document.fonts)document.fonts.ready.then(()=>{if(mode=='menu')fitMenu()});
 $('#lv').addEventListener('click',e=>{if(e.target.id=='lv')closeLeave()});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeLeave();stOpen(false)}if(e.key=='Escape'&&$('#rl').classList.contains('on'))rulesOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeLeave();stOpen(false)}if(e.key=='Escape'&&$('#rk').classList.contains('on'))rankOpen(false);if(e.key=='Escape'&&$('#rl').classList.contains('on'))rulesOpen(false)});
 
 /* ---------- screen transitions (menu <-> lobby) ---------- */
 let PM='menu',FZ=null,HS='menu';const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,EASE=t=>1-Math.pow(1-t,3);
@@ -955,7 +902,7 @@ if(a=='join'){code=$('#cd').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'')
 else{host=true;code=a=='solo'?'':'cabo-'+Math.random().toString(36).slice(2,5)}
 L={code,p:[]};mode='lobby';conn(a=='solo'?'':code);render();return}
 if(a=='spd'){if(V&&mode=='game'&&V.me==0&&R){const o=[1,1.5,2,3,.5];send('spd',0,o[(o.indexOf(V.sp)+1)%o.length])}return}
-if(a=='hback'){if(FZ)return;if(mode=='lobby')leaveRoom();else if(mode=='game')openLeave();return}if(a=='lvyes'){closeLeave();leaveRoom();return}if(a=='lvno'){closeLeave();return}if(a=='settings')return stOpen(true);if(a=='stclose')return stOpen(false);if(a=='rules')return rulesOpen(true);if(a=='rback')return rulesOpen(false);if(a=='rlang'){RL=RL=='en'?'vi':'en';rulesRender();$('#rl').scrollTop=0;return}if(a=='gm'){if(host&&mode=='lobby'&&!G){GM=t.dataset.gm=='life'?'life':'score';if(R)R.emit('lobby',{code,p:L.p,ts:TS,lv:LV,rp:RP,rn:RN,gm:GM});render()}return}if(a=='defaults'){TS=15;if(GM=='life'){LV=3;['lvs','lvn'].forEach(i=>{const e=$('#'+i);if(e)e.value=LV})}else{RP=10;RN=0;['gs','gn'].forEach(i=>{const e=$('#'+i);if(e)e.value=RN});['rs','rn'].forEach(i=>{const e=$('#'+i);if(e)e.value=RP})}['ts','tn'].forEach(i=>{const e=$('#'+i);if(e)e.value=TS});if(host&&R)R.emit('lobby',{code,p:L.p,ts:TS,lv:LV,rp:RP,rn:RN,gm:GM});return}if(a=='start')return startHost();
+if(a=='hback'){if(FZ)return;if(mode=='lobby')leaveRoom();else if(mode=='game')openLeave();return}if(a=='lvyes'){closeLeave();leaveRoom();return}if(a=='lvno'){closeLeave();return}if(a=='settings')return stOpen(true);if(a=='stclose')return stOpen(false);if(a=='rank')return rankOpen(true);if(a=='rkback')return rankOpen(false);if(a=='rkm'){RKM=t.dataset.m=='life'?'life':'score';return rankRender()}if(a=='rules')return rulesOpen(true);if(a=='rback')return rulesOpen(false);if(a=='rlang'){RL=RL=='en'?'vi':'en';rulesRender();$('#rl').scrollTop=0;return}if(a=='gm'){if(host&&mode=='lobby'&&!G){GM=t.dataset.gm=='life'?'life':'score';if(R)R.emit('lobby',{code,p:L.p,ts:TS,lv:LV,rp:RP,rn:RN,gm:GM});render()}return}if(a=='defaults'){TS=15;if(GM=='life'){LV=3;['lvs','lvn'].forEach(i=>{const e=$('#'+i);if(e)e.value=LV})}else{RP=10;RN=0;['gs','gn'].forEach(i=>{const e=$('#'+i);if(e)e.value=RN});['rs','rn'].forEach(i=>{const e=$('#'+i);if(e)e.value=RP})}['ts','tn'].forEach(i=>{const e=$('#'+i);if(e)e.value=TS});if(host&&R)R.emit('lobby',{code,p:L.p,ts:TS,lv:LV,rp:RP,rn:RN,gm:GM});return}if(a=='start')return startHost();
 if(a=='copy'){const x=L.code||code,done=()=>{t.textContent='Copied!';setTimeout(()=>t.textContent='Copy code',1500)},fb=()=>{const e=document.createElement('textarea');e.value=x;e.style.cssText='position:fixed;opacity:0';document.body.appendChild(e);e.select();try{document.execCommand('copy')?done():prompt('Copy this code:',x)}catch(z){prompt('Copy this code:',x)}e.remove()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x).then(done,fb);else fb();return}
 if(R&&mode=='game')send(a,+t.dataset.p,+t.dataset.s)});
 /* ---------- UI sounds ---------- */
